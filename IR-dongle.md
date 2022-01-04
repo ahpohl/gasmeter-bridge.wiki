@@ -45,7 +45,7 @@ Byte  | State |  -  |  -  |  -  |  -  | CRC | CRC |
 ```
 Set the volume counter:
 ```
-Send: volume encoded as 32-bit float value (b3-b0)
+Send: volume encoded as 32-bit integer value (b3-b0)
           0     1     2     3     4     5     6     7  
       --------------------------------------------------
 Byte  | 0x02 |  -  | b3  | b2  | b1  | b0  | CRC | CRC |
@@ -59,7 +59,7 @@ Byte  | State |  -  |  -  |  -  |  -  | CRC | CRC |
 ```
 Set threshold levels:
 ```
-Send: low and high levels as 16-bit int values
+Send: low and high levels as 16-bit integer values
           0     1     2     3     4     5     6     7  
       --------------------------------------------------
 Byte  | 0x03 |  -  | l1  | l0  | h1  | h0  | CRC | CRC |
@@ -84,7 +84,7 @@ Type: 1 volume meter reading [m³]
       3 humidity [%relH]
       4 raw IR value
 
-Receive: value encoded as 32-bit float (b3-b0)
+Receive: value encoded as 32-bit integer (b3-b0)
           0      1     2     3     4     5     6   
       ---------------------------------------------
 Byte  | State | b3  | b2  | b1  | b0  | CRC | CRC |
