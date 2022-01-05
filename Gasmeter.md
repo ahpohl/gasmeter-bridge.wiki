@@ -73,14 +73,12 @@ When the reflective disc on the 0.01 m³ dial passes the phototransistor, the re
 ```
 pseudo code
 ```
-Hence the threshold levels need to be set slightly above the baseline and below the maximum of the raw IR value. To find the right threshold  levels for your device, you first need to record the raw output of the phototransistor by setting `debug_level = raw`. 
+Hence the threshold levels need to be set slightly above the baseline and below the maximum of the raw IR value. To find the right threshold  levels for your device, you first need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
 ```
 gasmeter --config gasmeter.conf | tee ir.log
 gnuplot < sensor.gnuplot > ir.png
 ```
-Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
-
-
+![IR_raw](resources/ir_raw.png)
 
 The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000.
 
