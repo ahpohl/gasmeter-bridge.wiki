@@ -69,14 +69,20 @@ level_high 950
 
 # Setting the threshold level
 
-First you need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw values gives a diagram like this. A gnuplot script is provided in the resource folder.
-
+When the reflective disc on the 0.01 m³ dial passes the phototransistor, the reflected light gradually increases until it reaches a maximum and decreases to a baseline level afterwards. The volume counter should only increase by one during this process. The algorithm simulates a Schmitt trigger and introduces a hysteresis. Only when the raw value is higher than threshold `level_high` and lower than threshold `level_low` the counter increases.
+```
+pseudo code
+```
+Hence the threshold levels need to be set slightly above the baseline and below the maximum of the raw IR value. To find the right threshold  levels for your device, you first need to record the raw output of the phototransistor by setting `debug_level = raw`. 
 ```
 gasmeter --config gasmeter.conf | tee ir.log
 gnuplot < sensor.gnuplot > ir.png
 ```
+Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
 
+raw ir diagram.
 
+The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000. I have chosen 750 for the low threshold and 900 for the high threshold well above the baseline and below the maximum.
 
 # Hardware
 
