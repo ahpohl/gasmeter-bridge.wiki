@@ -69,7 +69,7 @@ level_high 900
 
 # Setting the threshold level
 
-When the reflective disc on the 0.01 m³ dial passes the phototransistor, the reflected light gradually increases until it reaches a maximum and decreases to a baseline level afterwards. The volume counter should only increase by one during this process. The algorithm simulates a Schmitt trigger and introduces a hysteresis. Only when the raw value is higher than threshold `level_high` and lower than threshold `level_low` the counter increases.
+When the reflective disc on the 0.01 m³ dial passes the phototransistor, the reflected light gradually increases until it reaches a maximum and decreases to a baseline level afterwards. The volume counter should only increase by one during this process. The counting algorithm simulates a Schmitt trigger and introduces a hysteresis. Only when the raw value is higher than the threshold `level_high` and lower than threshold `level_low` the counter increases. The counting algorithm expressed in pseudo code looks like this:
 ```
 if raw_value is larger than level_high then
   hysteresis equals  
@@ -77,14 +77,14 @@ else if raw_value is smaller than level_low and hysteresis is true then
   increase volume counter by one
   hysteresis equals false
 ```
-Hence the threshold levels need to be set slightly above the baseline and below the maximum of the raw IR value. To find the right threshold  levels for your device, you first need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
+Hence the threshold level low needs to be set slightly above the baseline and level high below the maximum of the raw IR value. To find the right threshold levels of your device, you need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw IR values gives a diagram like this (the gnuplot script is provided in the resources folder):
 ```
 gasmeter --config gasmeter.conf | tee ir.log
 gnuplot < sensor.gnuplot > ir.png
 ```
 ![IR_raw](resources/ir_raw.png)
 
-The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000.
+The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000 and a low level of 750 and high level of 900 works well.
 
 # Hardware
 
