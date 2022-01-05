@@ -1,18 +1,90 @@
-# IR dongle for gas meter readout
-
-## Overview
+# Overview
 
 There are at least two versions of the diaphragm gas volume meter. The .01 m³ digit of the number counter has a shiny sticker on the number six. In older gas meters, this sticker is magnetic, whereas in newer models it is not. The magnetic plate can be detected with a reed switch or a very sensitive magnetometer used in mobile phones. And indeed the first version of this project used the [SparkFun 3-axis magnetometer](https://www.sparkfun.com/products/retired/12670) to detect a full revolution of the digit wheel. Last year my gas meter was replaced with the newer gas meter version which is not magnetic anymore.
 
-## Hardware
+# Installation
+
+The Gasmeter daemon can be installed from source or through the Arch Linux package manager (no .deb package yet). 
+
+From source:
+```
+git clone https://github.com/ahpohl/gasmeter.git
+make
+sudo make install
+```
+Arch Linux package:
+```
+yaourt -S gasmeter
+```
+# Configuration
+
+The gas meter is configured through its own configuration file:
+```
+# log level any combination of config, json, mosquitto, serial and raw (separated by comma)
+#log_level config,json
+
+# Serial device of IR dongle
+serial_device /dev/ttyUSB0
+
+# MQTT broker hostname or IP address 
+mqtt_broker localhost
+
+# MQTT port, usually 1883 for plain connections and 8883 for TLS encrypted connections
+mqtt_port 1883
+
+# MQTT topic to publish the output to
+mqtt_topic gasmeter
+
+# MQTT password authentication (optional)
+#mqtt_user mqtt
+#mqtt_password mqtt
+
+# MQTT TLS connections (optional)
+# either CA file or CA path must be given in order to enable TLS
+# if both are given, then CA file takes preference
+#mqtt_tls_cafile /etc/ssl/certs/ca-certificates.crt
+#mqtt_tls_capath /etc/ssl/certs
+
+# gas tariff, i.e basic rate per year and price per kWh
+gas_rate 261.80
+gas_price 0.0583
+
+# gas conversion factor = gross calorific value x dimensionless number
+# gas energy [kWh] = gas volume [m³] x gas conversion factor [kWh*m-3]
+gas_factor 10.835
+
+# current gas meter reading [m³]
+# optional: force setting new meter reading if the saved value in the device EEPROM 
+# is larger than the value given here
+gas_meter 68.86
+#gas_force 1
+
+# threshold levels of IR sensor for detection of one counter revolution
+# adjust after reading raw values
+level_low 700
+level_high 950
+```
+
+# Setting the threshold level
+
+First you need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw values gives a diagram like this. A gnuplot script is provided in the resource folder.
+
+```
+gasmeter --config gasmeter.conf | tee ir.log
+gnuplot < sensor.gnuplot > ir.png
+```
+
+
+
+# Hardware
 
 The IR dongle is built around an Atmel atmega328p microcontroller used in many Arduinos and a FTDI FT323RL USB-to-TTL converter chip.  
 
-## Firmware
+# Firmware
 
 The firmware is written in plain AVR C and does not depend on the Arduino core. Thanks to the bootloader, the firmware can be easily uploaded via USB.
 
-## Serial protocol
+# Serial protocol
 
 The communication protocol is based on the [Aurora protocol](https://github.com/ahpohl/libabbaurora/blob/master/docs/pdf/AuroraCommunicationProtocol_4_2.pdf) with fixed lengths binary packets:
 ```
@@ -28,7 +100,7 @@ Receive: answer message 5 bytes + 2 byte checksum
 Byte  | State | B1  | B2  | B3  | B4  | CRC | CRC |
       ---------------------------------------------
 ```
-### Commands
+## Commands
 Clear the volume counter:
 ```
 Send:
