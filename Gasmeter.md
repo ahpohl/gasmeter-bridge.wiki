@@ -1,6 +1,7 @@
 # Overview
 
 There are at least two versions of the diaphragm gas volume meter. The .01 m³ digit of the number counter has a reflective sticker on the number six. In older gas meters, this sticker is magnetic, whereas in newer models it is not. The magnetic sticker can be detected with a reed switch or a very sensitive magnetometer used in mobile phones. And indeed the first version of this project used the [SparkFun 3-axis magnetometer](https://www.sparkfun.com/products/retired/12670) to detect a full revolution of the .01 m³ digit wheel.
+
 Last year my gas meter was replaced with the newer gas meter version which is not magnetic anymore. Hence I had to replace the magnetometer with a new device able to capture the revolution of the non-magnetic disc. For this I use an infrared LED and a phototransistor mounted on the meter panel. The IR dongle looks like this when mounted on the gas meter:
 
 ![gasmeter](resources/gasmeter.jpg)
