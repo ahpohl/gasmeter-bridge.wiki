@@ -63,15 +63,19 @@ gas_meter 68.86
 
 # threshold levels of IR sensor for detection of one counter revolution
 # adjust after reading raw values
-level_low 700
-level_high 950
+level_low 750
+level_high 900
 ```
 
 # Setting the threshold level
 
 When the reflective disc on the 0.01 m³ dial passes the phototransistor, the reflected light gradually increases until it reaches a maximum and decreases to a baseline level afterwards. The volume counter should only increase by one during this process. The algorithm simulates a Schmitt trigger and introduces a hysteresis. Only when the raw value is higher than threshold `level_high` and lower than threshold `level_low` the counter increases.
 ```
-pseudo code
+if raw_value is larger than level_high then
+  hysteresis equals  
+else if raw_value is smaller than level_low and hysteresis is true then
+  increase volume counter by one
+  hysteresis equals false
 ```
 Hence the threshold levels need to be set slightly above the baseline and below the maximum of the raw IR value. To find the right threshold  levels for your device, you first need to record the raw output of the phototransistor by setting `debug_level = raw`. Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
 ```
