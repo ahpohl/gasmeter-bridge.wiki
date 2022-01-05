@@ -80,9 +80,9 @@ gnuplot < sensor.gnuplot > ir.png
 ```
 Plotting the raw values gives a diagram like this (the gnuplot script is provided in the resources folder):
 
-raw ir diagram.
 
-The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000. I have chosen 750 for the low threshold and 900 for the high threshold well above the baseline and below the maximum.
+
+The larger the difference between the baseline and the maximum, the better the tolerance against noise and variations in reflected light intensity. Here the baseline is around 600 and the maximum at 950-1000.
 
 # Hardware
 
