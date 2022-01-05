@@ -67,7 +67,7 @@ level_low 750
 level_high 900
 ```
 
-# Setting the threshold level
+# Setting the threshold levels
 
 When the reflective disc on the 0.01 m³ dial passes the phototransistor, the reflected light gradually increases until it reaches a maximum and decreases to a baseline level afterwards. The volume counter should only increase by one during this process. The counting algorithm simulates a Schmitt trigger and introduces a hysteresis. Only when the raw value is higher than the threshold `level_high` and lower than threshold `level_low` the counter increases. The counting algorithm expressed in pseudo code looks like this:
 ```
