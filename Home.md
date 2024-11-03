@@ -1,6 +1,6 @@
-## Schematic and board layout
+# Schematic and board layout
 
-The IR dongle is built around an Atmel atmega328p microcontroller used in many Arduinos and a FTDI FT323RL USB-to-TTL converter chip. I designed the circuit and board using the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
+The Gasmeter dongle is built around an Atmel atmega328p microcontroller used in many Arduinos and a FTDI FT323RL USB-to-TTL converter chip. The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
 
 ![Gasmeter dongle schematic](resources/schematic.png)
 
@@ -12,36 +12,36 @@ Bill of materials with order numbers from [Reichelt Elektronik](https://www.reic
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
-|1|RS232 interface bridge|12 Mbit/s |SSOP-28|FT232RNL|
-|1|8-bit ATMega AVR microcontroller|32 KB|PDIP-28|ATMEGA 328P-PU|
-|1|Temperature & Humidity Sensor|-40 - 80°C|RM2.54|DEBO DHT 22|
-|1|Phototransistor|730...1120nm|THT-3mm|SFH 309 FA|
-|1|Infrared diode|940 nm,|THT-3mm|SFH 4346|
-|1|LED green|20 mcd|THT-5mm|KBT L-7113GD|
-|1|LED red|45 mcd|THT-5mm|KBT L-7113ID|
-|1|Transistor NPN|0.8A|TO-92|BC 337-40|
-|1|EMC ferrite filter|10100 MHz |7.0 x 3.7 mm|BEAD 4-90|
-|1|Inductor|10 µH|4.0 mm |SMCC 10µ|
-|1|Film Capacitor|10nF|RM5.0|MMK 10N 100|
-|6|Ceramic capacitor|100nF|RM5.0|KERKO 100N|
-|1|Ceramic capacitor|10nF|RM2.5|KERKO 10N|
-|1| Electrolyte capacitor|4.7 µF|RM2.5|M-A 4,7U 50-2|
-|1|Resistor|2M|207|METALL 2,00M|
-|4|Resistor|13K|207|METALL 13,0K|
-|3|Resistor|270R|207|METALL 270|
-|1|Universal housing||62 x 112 x 31 mm|1591BTBU|
-|1|Pin header|40 pin|RM2.54|BKL 10120206|
-|1|IC socket|28 pin|2 x 14|GS 28P-S|
-|1|USB panel socket||USB-B|USB BW|
-|1|Box connector, straight|10 pin|2 x 5|WSL 10G|
-|1|Short-stroke key|12 V, 0.05 A|6 x 6 mm|TASTER 3301|
-|1|Photo PCB, single-sided|35 µm|160x100 mm|BEL 160X100-1|
+| 1 | RS232 interface bridge |12 Mbit/s | SSOP-28 | FT232RNL |
+| 1 | 8-bit ATMega AVR microcontroller | 32 KB |PDIP-28 |ATMEGA 328P-PU |
+| 1 | Temperature & Humidity Sensor | -40 - 80°C | RM2.54 |DEBO DHT 22 |
+| 1 | Phototransistor | 730...1120nm | THT-3mm |SFH 309 FA |
+| 1 | Infrared diode | 940 nm | THT-3mm |SFH 4346 |
+| 1 | LED green | 20 mcd | THT-5mm | KBT L-7113GD |
+| 1 | LED red | 45 mcd |THT-5mm | KBT L-7113ID |
+| 1 | Transistor NPN | 0.8A | TO-92 | BC 337-40 |
+| 1 | EMC ferrite filter | 10...100 MHz | 7.0 x 3.7 mm | BEAD 4-90 |
+| 1 | Inductor | 10 µH | 4.0 mm | SMCC 10µ |
+| 1 | Film Capacitor | 10nF | RM5.0 | MMK 10N 100 |
+| 6 | Ceramic capacitor | 100nF | RM5.0 | KERKO 100N |
+| 1 | Ceramic capacitor | 10nF | RM2.5 | KERKO 10N |
+| 1 | Electrolyte capacitor | 4.7 µF | RM2.5 | M-A 4,7U 50-2 |
+| 1 | Resistor | 2M | 207 | METALL 2,00M |
+| 4 | Resistor | 13K | 207 | METALL 13,0K |
+| 3 | Resistor | 270R | 207 | METALL 270 |
+| 1 | Universal housing | | 62 x 112 x 31 mm | 1591BTBU |
+| 1 | Pin header | 40 pin | RM2.54 | BKL 10120206 |
+| 1 | IC socket | 28 pin | 2 x 14 | GS 28P-S |
+| 1 | USB panel socket | | USB-B | USB BW |
+| 1 | Box connector, straight | 10 pin | 2 x 5 | WSL 10G |
+| 1 | Short-stroke key | 12 V, 0.05 A | 6 x 6 mm | TASTER 3301 |
+| 1 | Photo PCB, single-sided | 35 µm | 160x100 mm | BEL 160X100-1 |
 
-## Firmware
+# Firmware
 
 The microcontroller firmware is written in plain AVR C and does not depend on the Arduino core. Thanks to the bootloader, the firmware can be easily uploaded via USB.
 
-## Serial protocol
+# Serial protocol
 
 The communication protocol between the host and the microcontroller firmware is based on the [Aurora protocol](https://github.com/ahpohl/libabbaurora/blob/master/docs/pdf/AuroraCommunicationProtocol_4_2.pdf) found in PowerOne Aurora solar inverters with fixed lengths binary packets. The gasmeter protocol implements only a few commands to clear, set and read the volume.
 
@@ -59,7 +59,7 @@ Byte  | State | B1  | B2  | B3  | B4  | CRC | CRC |
       ---------------------------------------------
 ```
 
-### Clear the volume counter
+## Clear the volume counter
 
 ```
 Send:
@@ -75,7 +75,7 @@ Byte  | State |  -  |  -  |  -  |  -  | CRC | CRC |
       ---------------------------------------------
 ```
 
-### Set the volume counter
+## Set the volume counter
 
 ```
 Send: volume encoded as 32-bit integer value (b3-b0)
@@ -91,7 +91,7 @@ Byte  | State |  -  |  -  |  -  |  -  | CRC | CRC |
       ---------------------------------------------
 ```
 
-### Set threshold levels
+## Set threshold levels
 
 ```
 Send: low and high levels as 16-bit integer values
@@ -107,7 +107,7 @@ Byte  | State |  -  |  -  |  -  |  -  | CRC | CRC |
       ---------------------------------------------
 ```
 
-### Measure request
+## Measure request
 
 ```
 Send:
