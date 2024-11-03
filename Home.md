@@ -1,22 +1,24 @@
 # Gasmeter hardware
 
-![Gasmeter hardware](resources/board.jpg)
+The Gasmeter dongle is built around an Atmel ATmega328P microcontroller used in many Arduinos. The board also includes a DHT22 temperature & humidity sensor, although the firmware currently does not support it. The IR sending diode and receiving phototransistor are mounted on the top side, but are bent through holes to point to the bottom side where the gas meter counter mechanic is located. The device uses a FTDI FT323RL USB-to-TTL converter chip for communication with the host and is USB bus powered.  
+
+<img alt="Gasmeter hardware" src="https://github.com/ahpohl/gasmeter/wiki/resources/board.jpg" width=50% height=50%>
 
 # Schematic
 
-The Gasmeter dongle is built around an Atmel atmega328p microcontroller used in many Arduinos and a FTDI FT323RL USB-to-TTL converter chip. The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
+The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
 
-![Gasmeter dongle schematic](resources/schematic.png)
+<img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter/wiki/resources/schematic.png">
 
 # Board layout
 
-The final board layout looks like this:
+Gerber files for PCB manufacturing are provided in the resources section on the main repository. The board layout looks like this:
 
-![Board layout](resources/board_layout.png)
+<img alt="Board layout" src="https://github.com/ahpohl/gasmeter/wiki/resources/board_layout.png" width=50% height=50% >
 
 # Bill of materials
 
-BOM with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) required to build the circuit:
+Here is a provisional bill of materials with order numbers from German distributor [Reichelt Elektronik](https://www.reichelt.de/). The IR diode SFH 4346 from Osram is not available anymore, but could be substituted with any 940 nm diode. 
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
@@ -24,7 +26,7 @@ BOM with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) requ
 | 1 | 8-bit ATMega AVR microcontroller | 32 KB |PDIP-28 |ATMEGA 328P-PU |
 | 1 | Temperature & Humidity Sensor | -40 - 80°C | RM2.54 |DEBO DHT 22 |
 | 1 | Phototransistor | 730...1120nm | THT-3mm |SFH 309 FA |
-| 1 | Infrared diode | 940 nm | THT-3mm |SFH 4346 |
+| 1 | Infrared diode | 940 nm | THT-3mm | SFH 4346 |
 | 1 | LED green | 20 mcd | THT-5mm | KBT L-7113GD |
 | 1 | LED red | 45 mcd |THT-5mm | KBT L-7113ID |
 | 1 | Transistor NPN | 0.8A | TO-92 | BC 337-40 |
@@ -45,9 +47,9 @@ BOM with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) requ
 | 1 | Short-stroke key | 12 V, 0.05 A | 6 x 6 mm | TASTER 3301 |
 | 1 | Photo PCB, single-sided | 35 µm | 160x100 mm | BEL 160X100-1 |
 
-# Firmware
+# Firmware upload via USB
 
-The microcontroller firmware is written in plain AVR C and does not depend on the Arduino core. Thanks to the bootloader, the firmware can be easily uploaded via USB.
+A fresh CPU does not contain a boot loader and cannot be flashed directly with the firmware via USB. Hence the board has a ICSP header wit Buspirate pin layout. The Optiboot bootloader is provided in the resources sectdion and needThe firmware is written in plain AVR C and does not depend on the Arduino core.
 
 # Serial protocol
 
