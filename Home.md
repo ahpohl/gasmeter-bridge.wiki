@@ -12,28 +12,30 @@ Bill of materials with order numbers from [Reichelt Elektronik](https://www.reic
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
-| 1 | FT232RL USB to UART | | SSOP-28 | FT 232 RL |
-| 1 | LM324 Operational amplifier | | DIP-14 | LM 324 N |
-| 1 | IC socket | 14 pin | DIP-14 | GS 14P |
-| 1 | Pin header | 40 pin | RM2.54 | BKL 10120206 |
-| 1 | USB panel socket | | USB-B | USB BW |
-| 1 | Potentiometer | 10K | 10mm | PT 10-L 10K |
-| 1 | Phototransistor | 730...1120nm | THT-3mm | SFH 309 FA |
-| 1 | LED green | 20 mcd | THT-5mm | KBT L-7113GD |
-| 1 | Transistor NPN | 0.8A | TO-92 | BC 337-25 |
-| 1 | EMC ferrite filter | 90R | | BEAD 4-90 |
-| 1 | Film Capacitor | 10nF | RM5.0 | MMK 10N 250 |
-| 3 | Ceramic capacitor | 100nF | RM5.0 | KERKO 100N |
-| 1 | Ceramic capacitor | 10nF | RM2.5 | KERKO 10N |
-| 1 | Capacitor | 4.7 µF | RM2.5 | M-A 4,7U 50-2 |
-| 2 | Capacitor | 1 µF | RM2.5 | M-A 1,0U 250 |
-| 1 | Resistor | 2M | 0207 | METALL 2,00M |
-| 1 | Resistor | 100K | 0207 | METALL 100K |
-| 3 | Resistor | 13K | 0207 | METALL 13,0K |
-| 1 | Resistor | 10K | 0207 | METALL 10,0K |
-| 1 | Resistor | 270R | 0207 | METALL 270 |
-| 1 | ABS case enclosure | | 129x40x26 mm | SP 2090 SW |
-| 1 | Photo PCB, single-sided | | 160x100 mm | BEL 160X100-1 |
+|1|RS232 interface bridge|12 Mbit/s |SSOP-28|FT232RNL|
+|1|8-bit ATMega AVR microcontroller|32 KB|PDIP-28|ATMEGA 328P-PU|
+|1|Temperature & Humidity Sensor|-40 - 80°C|RM2.54|DEBO DHT 22|
+|1|Phototransistor|730...1120nm|THT-3mm|SFH 309 FA|
+|1|Infrared diode|940 nm,|THT-3mm|SFH 4346|
+|1|LED green|20 mcd|THT-5mm|KBT L-7113GD|
+|1|LED red|45 mcd|THT-5mm|KBT L-7113ID|
+|1|Transistor NPN|0.8A|TO-92|BC 337-40|
+|1|EMC ferrite filter|10100 MHz |7.0 x 3.7 mm|BEAD 4-90|
+|1|Inductor|10 µH|4.0 mm |SMCC 10µ|
+|1|Film Capacitor|10nF|RM5.0|MMK 10N 100|
+|6|Ceramic capacitor|100nF|RM5.0|KERKO 100N|
+|1|Ceramic capacitor|10nF|RM2.5|KERKO 10N|
+|1| Electrolyte capacitor|4.7 µF|RM2.5|M-A 4,7U 50-2|
+|1|Resistor|2M|207|METALL 2,00M|
+|4|Resistor|13K|207|METALL 13,0K|
+|3|Resistor|270R|207|METALL 270|
+|1|Universal housing||62 x 112 x 31 mm|1591BTBU|
+|1|Pin header|40 pin|RM2.54|BKL 10120206|
+|1|IC socket|28 pin|2 x 14|GS 28P-S|
+|1|USB panel socket||USB-B|USB BW|
+|1|Box connector, straight|10 pin|2 x 5|WSL 10G|
+|1|Short-stroke key|12 V, 0.05 A|6 x 6 mm|TASTER 3301|
+|1|Photo PCB, single-sided|35 µm|160x100 mm|BEL 160X100-1|
 
 ## Firmware
 
