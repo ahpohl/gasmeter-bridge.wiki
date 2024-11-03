@@ -1,14 +1,22 @@
-# Schematic and board layout
+# Gasmeter hardware
+
+![Gasmeter hardware](resources/board.jpg)
+
+# Schematic
 
 The Gasmeter dongle is built around an Atmel atmega328p microcontroller used in many Arduinos and a FTDI FT323RL USB-to-TTL converter chip. The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
 
 ![Gasmeter dongle schematic](resources/schematic.png)
 
+# Board layout
+
 The final board layout looks like this:
 
 ![Board layout](resources/board_layout.png)
 
-Bill of materials with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) required to build the circuit:
+# Bill of materials
+
+BOM with order numbers from [Reichelt Elektronik](https://www.reichelt.de/) required to build the circuit:
 
 | Quantity | Type | Value | Package | Order No. |  
 | --- | --- | --- | --- | --- |
