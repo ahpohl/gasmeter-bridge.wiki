@@ -2,19 +2,19 @@
 
 The Gasmeter dongle is built around an Atmel ATmega328P microcontroller used in many Arduinos. The board also includes a DHT22 temperature & humidity sensor, although the firmware currently does not support it. The IR sending diode and receiving phototransistor are mounted on the top side, but are bent through holes to point to the bottom side where the gas meter counter mechanic is located. The device uses a FTDI FT323RL USB-to-TTL converter chip for communication with the host and is USB bus powered.  
 
-<img alt="Gasmeter hardware" src="https://github.com/ahpohl/gasmeter/wiki/resources/board.jpg" width=50% height=50%>
+<img alt="Gasmeter hardware" src="https://github.com/ahpohl/gasmeter/wiki/resources/board.jpg" width=50%%>
 
 # Schematic
 
 The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
 
-<img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter/wiki/resources/schematic.png">
+<img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter/wiki/resources/schematic.png"%>
 
 # Board layout
 
 Gerber files for PCB manufacturing are provided in the resources section on the main repository. The board layout looks like this:
 
-<img alt="Board layout" src="https://github.com/ahpohl/gasmeter/wiki/resources/board_layout.png" width=50% height=50% >
+<img alt="Board layout" src="https://github.com/ahpohl/gasmeter/wiki/resources/board_layout.png" width=50%>
 
 # Bill of materials
 
@@ -47,9 +47,59 @@ Here is a provisional bill of materials with order numbers from German distribut
 | 1 | Short-stroke key | 12 V, 0.05 A | 6 x 6 mm | TASTER 3301 |
 | 1 | Photo PCB, single-sided | 35 µm | 160x100 mm | BEL 160X100-1 |
 
-# Firmware upload via USB
+# Firmware
 
-A fresh CPU does not contain a boot loader and cannot be flashed directly with the firmware via USB. Hence the board has a ICSP header wit Buspirate pin layout. The Optiboot bootloader is provided in the resources sectdion and needThe firmware is written in plain AVR C and does not depend on the Arduino core.
+## Configure FT232RL
+
+```
+./ft232r_prog --dump
+
+ft232r_prog: version 1.25, by Mark Lord.
+       eeprom_size = 128
+         vendor_id = 0x0403
+        product_id = 0x6001
+      self_powered = 0
+     remote_wakeup = 1
+suspend_pull_downs = 0
+     max_bus_power = 90 mA
+      manufacturer = FTDI
+           product = FT232R USB UART
+         serialnum = AB0KRTWW
+   high_current_io = 0
+  load_d2xx_driver = 0
+      txd_inverted = 0
+      rxd_inverted = 0
+      rts_inverted = 0
+      cts_inverted = 0
+      dtr_inverted = 0
+      dsr_inverted = 0
+      dcd_inverted = 0
+       ri_inverted = 0
+           cbus[0] = TxLED
+           cbus[1] = RxLED
+           cbus[2] = Clk12
+           cbus[3] = PwrEn
+           cbus[4] = Sleep
+No change from existing eeprom contents.
+```
+
+## Bootloader
+
+A fresh CPU does not contain a boot loader and firware upload via USB does not work out of the box. Hence the board is fitted with a ICSP header with Buspirate pin layout. The Optiboot bootloader compiled for the atmega328 µC is provided in the resources section and can be flashed from the firmware folder with:
+
+```
+make bootloader
+```
+
+## Firmware upload via USB
+
+```
+make upload
+```
+
+
+
+The firmware is written in plain AVR C and does not depend on the Arduino core.
 
 # Serial protocol
 
