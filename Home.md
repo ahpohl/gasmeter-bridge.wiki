@@ -4,15 +4,13 @@ The Gasmeter dongle is built around an Atmel ATmega328P microcontroller used in 
 
 <img alt="Gasmeter hardware" src="https://github.com/ahpohl/gasmeter/wiki/resources/board.jpg" width=50%%>
 
-# Schematic
+# Schematic and board layout
 
-The circuit and board was designed with the popular [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk.
+The circuit and board was designed with [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk. All files neccessary to manufacture the board are provided in the resources section on the main repository.
 
 <img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter/wiki/resources/schematic.png"%>
 
-# Board layout
-
-Gerber files for PCB manufacturing are provided in the resources section on the main repository. The board layout looks like this:
+The board layout looks like this:
 
 <img alt="Board layout" src="https://github.com/ahpohl/gasmeter/wiki/resources/board_layout.png" width=50%>
 
@@ -47,61 +45,57 @@ Here is a provisional bill of materials with order numbers from German distribut
 | 1 | Short-stroke key | 12 V, 0.05 A | 6 x 6 mm | TASTER 3301 |
 | 1 | Photo PCB, single-sided | 35 µm | 160x100 mm | BEL 160X100-1 |
 
-# Firmware
+# Programming the microcontrollers
 
-## Configure FT232RL
+## FTDI FT232RL
+
+The Atmel328p uses the 12MHz clock signal from the FT232RL as its main clock source, which is not enabled by default. On Linux, there is [ft232r_prog](http://rtr.ca/ft232r/) (v1.25) by Mark Lord and on Windows FTDI provides [FT_PROG](https://ftdichip.com/utilities/) to change the CBUS2 pin to CLK12.
 
 ```
-./ft232r_prog --dump
-
-ft232r_prog: version 1.25, by Mark Lord.
-       eeprom_size = 128
-         vendor_id = 0x0403
-        product_id = 0x6001
-      self_powered = 0
-     remote_wakeup = 1
-suspend_pull_downs = 0
-     max_bus_power = 90 mA
-      manufacturer = FTDI
-           product = FT232R USB UART
-         serialnum = AB0KRTWW
-   high_current_io = 0
-  load_d2xx_driver = 0
-      txd_inverted = 0
-      rxd_inverted = 0
-      rts_inverted = 0
-      cts_inverted = 0
-      dtr_inverted = 0
-      dsr_inverted = 0
-      dcd_inverted = 0
-       ri_inverted = 0
-           cbus[0] = TxLED
-           cbus[1] = RxLED
-           cbus[2] = Clk12
-           cbus[3] = PwrEn
-           cbus[4] = Sleep
-No change from existing eeprom contents.
+cbus[0] = TxLED
+cbus[1] = RxLED
+cbus[2] = Clk12
+cbus[3] = PwrEn
+cbus[4] = Sleep
 ```
 
-## Bootloader
+## AVR Atmel328p
 
-A fresh CPU does not contain a boot loader and firware upload via USB does not work out of the box. Hence the board is fitted with a ICSP header with Buspirate pin layout. The Optiboot bootloader compiled for the atmega328 µC is provided in the resources section and can be flashed from the firmware folder with:
+Atmel AVR microcontroller are usually programmed through the SPI bus. The gasmeter board has an ICSP header with [Buspirate](http://dangerousprototypes.com/docs/Bus_Pirate) v3.6 pinout. For initial programming of the fuses and the bootloader either a Buspirate or any other AVR programmer which is supported by [avrdude](https://github.com/avrdudes/avrdude) can be used. Once the bootloader has been programmed, the firmware is conveniently uploaded via USB and the programming via ICSP header is not needed anymore.
+
+### Programming the fuses
+
+As a first step, the AVR microcontroller is configured by programming the fuses via the ICSP header. The [AVR fuse calculator](https://eleccelerator.com/fusecalc/fusecalc.php?chip=atmega328p&LOW=E0&HIGH=DC&EXTENDED=FD&LOCKBIT=FF) gives an overview of all configuration options. The fuses, which deviate from the AVR defaults, are:
+
+* enable external clock source
+* clear div8 clock divider
+* enable boot reset vector
+* reduce boot flash section to 512 bytes
+* enable brown out detection below 2.7 V
+
+```
+make fuses # low: E0, high: DC, extended: FD
+```
+
+### Programming the bootloader
+
+A fresh CPU does not contain a boot loader and firware upload via USB does not work out of the box. The gasmeter dongle works well with the [Optiboot](https://github.com/Optiboot/optiboot) bootloader used in many Arduinos. The hex file is provided in the resources section and can be programmed via the ICSP header:
 
 ```
 make bootloader
 ```
 
-## Firmware upload via USB
+### Uploading firmware via USB
+
+Once the fuses are configured correctly and the bootloader is programmed, the firmware can be easily flashed via USB:
 
 ```
 make upload
 ```
 
+The firmware is written in plain AVR C and does not depend on the Arduino core. 
 
-
-The firmware is written in plain AVR C and does not depend on the Arduino core.
-
-# Serial protocol
+# Description of the communication protocol
 
 The communication protocol between the host and the microcontroller firmware is based on the [Aurora protocol](https://github.com/ahpohl/libabbaurora/blob/master/docs/pdf/AuroraCommunicationProtocol_4_2.pdf) found in PowerOne Aurora solar inverters with fixed lengths binary packets. The gasmeter protocol implements only a few commands to clear, set and read the volume.
 
