@@ -8,7 +8,7 @@ The Gasmeter dongle is built around an Atmel ATmega328P microcontroller used in 
 
 The circuit and board was designed with [EAGLE sofware](https://www.autodesk.com/products/eagle/free-download) from Autodesk. All files neccessary to manufacture the board are provided in the resources section on the main repository.
 
-<img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter-bridge/wiki/resources/schematic.png"%>
+<img alt="Gasmeter dongel schematic" src="https://github.com/ahpohl/gasmeter/wiki/resources/schematic.png">
 
 The board layout looks like this:
 
